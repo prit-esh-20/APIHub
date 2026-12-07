@@ -4,10 +4,10 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Activity,
+  ArrowRight,
   FolderGit2,
   KeyRound,
   Layers,
-  Send,
   ShieldCheck,
   Terminal,
 } from "lucide-react";
@@ -25,7 +25,6 @@ interface HubNode {
   label: string;
   sublabel: string;
   method?: HttpMethod;
-  accent: string;
   readoutTitle: string;
   readoutLine: string;
   latency: string;
@@ -40,7 +39,6 @@ const HUB_NODES: HubNode[] = [
     label: "GET /v1/users",
     sublabel: "Request Builder",
     method: "GET",
-    accent: "#22C55E",
     readoutTitle: "Executed via Core Hub",
     readoutLine: "GET https://api.example.com/v1/users?limit=20",
     latency: "118 ms",
@@ -53,9 +51,8 @@ const HUB_NODES: HubNode[] = [
     label: "POST /auth/token",
     sublabel: "Bearer & Basic Auth",
     method: "POST",
-    accent: "#F59E0B",
-    readoutTitle: "Session & Auth Injection",
-    readoutLine: "Authorization: Bearer {{TOKEN}} · Validated",
+    readoutTitle: "Session and Auth Injection",
+    readoutLine: "Authorization: Bearer {{TOKEN}} | Validated",
     latency: "94 ms",
     status: "201 Created",
     arcPath: "M 395 90 Q 290 105 250 185",
@@ -64,10 +61,9 @@ const HUB_NODES: HubNode[] = [
   {
     id: "env",
     label: "{{BASE_URL}}",
-    sublabel: "Dev · Stage · Prod",
-    accent: "#22D3EE",
+    sublabel: "Dev / Stage / Prod",
     readoutTitle: "Environment Variable Resolver",
-    readoutLine: "PROD → https://api.example.com (Active)",
+    readoutLine: "PROD -> https://api.example.com (Active)",
     latency: "0.4 ms",
     status: "Resolved",
     arcPath: "M 105 290 Q 200 265 250 205",
@@ -76,10 +72,9 @@ const HUB_NODES: HubNode[] = [
   {
     id: "collections",
     label: "Collections & History",
-    sublabel: "Projects → Folders",
-    accent: "#8B5CF6",
+    sublabel: "Projects / Folders",
     readoutTitle: "Unified Workspace Sync",
-    readoutLine: "Core API / Users · Saved & logged to history",
+    readoutLine: "Core API / Users | Saved and logged to history",
     latency: "1.4 KB",
     status: "Synced",
     arcPath: "M 395 290 Q 300 265 250 205",
@@ -110,31 +105,25 @@ export function HeroHubVisual() {
       transition={{ duration: 0.65, delay: 0.18, ease: EASE_OUT_EXPO }}
       className="relative w-full max-w-[580px] mx-auto"
     >
-      {/* Subtle radial backlight */}
-      <div
-        aria-hidden="true"
-        className="absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_50%_45%,rgba(139,92,246,0.20),rgba(34,211,238,0.08)_45%,transparent_72%)] blur-2xl pointer-events-none"
-      />
-
-      <div className="relative rounded-[18px] bg-panel/90 backdrop-blur-md border border-line panel-bevel overflow-hidden">
+      <div className="relative rounded-[18px] bg-surface border border-border-light panel-bevel overflow-hidden">
         {/* Top Chrome */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-line bg-sidebar/90">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-border-light bg-soft-bone">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]/70" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]/70" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E]/70" />
-            <span className="ml-2 text-[11px] font-mono text-ink-muted">
-              apihub · unified-topology
+            <span className="w-2.5 h-2.5 rounded-full bg-border-light border border-graphite-subtle/40" />
+            <span className="w-2.5 h-2.5 rounded-full bg-border-light border border-graphite-subtle/40" />
+            <span className="w-2.5 h-2.5 rounded-full bg-ignition" />
+            <span className="ml-2 text-[11px] font-mono text-graphite-muted">
+              apihub / unified-topology
             </span>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-brand-cyan">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-medium text-ignition">
             <Activity className="w-3 h-3" aria-hidden="true" />
             <span>Interactive Hub</span>
           </span>
         </div>
 
         {/* Interactive Convergence Canvas */}
-        <div className="relative h-[340px] sm:h-[370px] bg-canvas-deep/80 bg-grid-pattern overflow-hidden">
+        <div className="relative h-[340px] sm:h-[370px] bg-soft-bone/60 bg-grid-pattern overflow-hidden">
           {/* Curved SVG Arcs (Principle 7: Moving in Arcs) */}
           <svg
             viewBox="0 0 500 380"
@@ -142,13 +131,6 @@ export function HeroHubVisual() {
             aria-hidden="true"
             className="absolute inset-0 w-full h-full pointer-events-none"
           >
-            <defs>
-              <linearGradient id="hub-arc-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.85" />
-                <stop offset="100%" stopColor="#22D3EE" stopOpacity="0.95" />
-              </linearGradient>
-            </defs>
-
             {HUB_NODES.map((node) => {
               const isActive = node.id === activeId;
               return (
@@ -156,16 +138,16 @@ export function HeroHubVisual() {
                   <path
                     d={node.arcPath}
                     fill="none"
-                    stroke={isActive ? "url(#hub-arc-grad)" : "rgba(148,163,184,0.16)"}
-                    strokeWidth={isActive ? 2.2 : 1.2}
+                    stroke={isActive ? "#FF5A1F" : "#D9D4CC"}
+                    strokeWidth={isActive ? 2.2 : 1.4}
                     strokeDasharray={isActive ? "none" : "4 4"}
                   />
                   {isActive && !shouldReduceMotion && (
                     <motion.circle
-                      r="4"
-                      fill="#22D3EE"
+                      r="4.5"
+                      fill="#FF5A1F"
                       initial={{ offsetDistance: "0%", opacity: 0.2 }}
-                      animate={{ offsetDistance: "100%", opacity: [0.2, 1, 0.2] }}
+                      animate={{ offsetDistance: "100%", opacity: [0.3, 1, 0.3] }}
                       transition={{
                         duration: 1.8,
                         repeat: Infinity,
@@ -193,8 +175,8 @@ export function HeroHubVisual() {
                 {...tactileChipMotion}
                 className={`absolute ${node.positionClass} z-10 max-w-[175px] sm:max-w-[205px] text-left rounded-[11px] px-3 py-2.5 border transition-colors duration-150 focus-ring ${
                   isActive
-                    ? "bg-elevated/95 border-brand-cyan/60 shadow-[0_12px_28px_-12px_rgba(34,211,238,0.45)]"
-                    : "bg-panel/85 border-line hover:border-ink-subtle/60"
+                    ? "bg-surface border-ignition shadow-[0_8px_20px_-8px_rgba(23,24,27,0.18)]"
+                    : "bg-surface border-border-light hover:border-graphite-subtle"
                 }`}
               >
                 <div className="flex items-center gap-2 mb-1">
@@ -202,55 +184,54 @@ export function HeroHubVisual() {
                     <MethodBadge method={node.method} compact />
                   ) : node.id === "env" ? (
                     <KeyRound
-                      className="w-3.5 h-3.5 text-brand-cyan shrink-0"
+                      className="w-3.5 h-3.5 text-ignition shrink-0"
                       aria-hidden="true"
                     />
                   ) : (
                     <FolderGit2
-                      className="w-3.5 h-3.5 text-brand-purple shrink-0"
+                      className="w-3.5 h-3.5 text-graphite shrink-0"
                       aria-hidden="true"
                     />
                   )}
-                  <span className="text-[11px] font-mono text-ink-muted truncate">
+                  <span className="text-[11px] font-mono text-graphite-muted truncate">
                     {node.sublabel}
                   </span>
                 </div>
-                <div className="text-[12px] font-mono font-medium text-ink-primary truncate">
+                <div className="text-[12px] font-mono font-medium text-graphite truncate">
                   {node.label}
                 </div>
               </motion.button>
             );
           })}
 
-          {/* Central Unified Hub Core */}
+          {/* Central Unified Hub Core (Deep Graphite Strong Contrast Surface) */}
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
             <motion.div
               key={activeNode.id}
               initial={{ scale: 0.94 }}
               animate={{ scale: 1 }}
               transition={SPRING_FOLLOW_THROUGH}
-              className="relative w-[132px] h-[132px] sm:w-[146px] sm:h-[146px] rounded-[24px] bg-gradient-to-br from-elevated via-panel to-sidebar border border-white/20 shadow-[0_0_50px_-10px_rgba(139,92,246,0.55)] flex flex-col items-center justify-center text-center p-3"
+              className="relative w-[132px] h-[132px] sm:w-[146px] sm:h-[146px] rounded-[22px] bg-graphite-deep border border-graphite shadow-[0_14px_30px_-10px_rgba(23,24,27,0.35)] flex flex-col items-center justify-center text-center p-3"
             >
-              {/* Subtle outer ring */}
               <div
                 aria-hidden="true"
-                className="absolute -inset-2 rounded-[28px] border border-brand-purple/25 pointer-events-none"
+                className="absolute -inset-2 rounded-[26px] border border-border-light pointer-events-none"
               />
-              <div className="w-9 h-9 rounded-[10px] bg-brand-purple/20 border border-brand-purple/40 flex items-center justify-center mb-2 text-brand-cyan">
+              <div className="w-9 h-9 rounded-[10px] bg-ignition text-white flex items-center justify-center mb-2">
                 <Layers className="w-4 h-4" aria-hidden="true" />
               </div>
-              <span className="font-display text-[14px] font-semibold tracking-tight text-ink-primary">
+              <span className="font-display text-[14px] font-semibold tracking-tight text-white">
                 APIHub Core
               </span>
-              <span className="text-[10px] font-mono text-brand-cyan mt-0.5 tabular-nums">
-                {activeNode.status} · {activeNode.latency}
+              <span className="text-[10px] font-mono text-bone mt-0.5 tabular-nums">
+                {activeNode.status} | {activeNode.latency}
               </span>
             </motion.div>
           </div>
         </div>
 
-        {/* Live Telemetry Readout Bar (Principle 8 Secondary Action + Principle 10 Executed Feedback) */}
-        <div className="px-4 py-3.5 border-t border-line bg-sidebar/95">
+        {/* Live Telemetry Readout Bar */}
+        <div className="px-4 py-3.5 border-t border-border-light bg-surface">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeNode.id}
@@ -261,15 +242,15 @@ export function HeroHubVisual() {
               className="flex flex-col sm:flex-row sm:items-center justify-between gap-2"
             >
               <div className="min-w-0">
-                <div className="flex items-center gap-2 text-[11px] font-mono text-ink-muted">
-                  <Terminal className="w-3 h-3 text-brand-purple shrink-0" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-[11px] font-mono text-graphite-muted">
+                  <Terminal className="w-3 h-3 text-ignition shrink-0" aria-hidden="true" />
                   <span>{activeNode.readoutTitle}</span>
                 </div>
-                <p className="text-[12px] font-mono text-ink-primary truncate mt-0.5">
+                <p className="text-[12px] font-mono text-graphite truncate mt-0.5">
                   {activeNode.readoutLine}
                 </p>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[7px] bg-[#22C55E]/12 border border-[#22C55E]/25 text-[#4ADE80] text-[11px] font-mono shrink-0 self-start sm:self-center">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[7px] bg-[#ECFDF3] border border-[#BBF7D0] text-[#15803D] text-[11px] font-mono font-medium shrink-0 self-start sm:self-center">
                 <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{activeNode.status}</span>
               </div>
@@ -277,23 +258,23 @@ export function HeroHubVisual() {
           </AnimatePresence>
 
           {/* Lifecycle Ribbon */}
-          <div className="mt-3 pt-2.5 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-1.5">
+          <div className="mt-3 pt-2.5 border-t border-border-light flex flex-wrap items-center justify-between gap-1.5">
             {LIFECYCLE_PILLS.map((stage, idx) => (
               <div
                 key={stage}
-                className="inline-flex items-center gap-1 text-[10px] font-mono text-ink-muted"
+                className="inline-flex items-center gap-1 text-[10px] font-mono text-graphite-muted"
               >
                 <span
                   className={
                     idx === 0
-                      ? "text-ink-primary font-medium"
-                      : "text-ink-muted"
+                      ? "text-ignition font-semibold"
+                      : "text-graphite-muted"
                   }
                 >
                   {stage}
                 </span>
                 {idx < LIFECYCLE_PILLS.length - 1 && (
-                  <Send className="w-2.5 h-2.5 text-ink-subtle/60" aria-hidden="true" />
+                  <ArrowRight className="w-2.5 h-2.5 text-graphite-subtle" aria-hidden="true" />
                 )}
               </div>
             ))}

@@ -1,17 +1,17 @@
 import type { Transition, Variants } from "framer-motion";
 
 /**
- * APIHub Motion Language — grounded in the 10 Principles of Animation:
- * 1. Squash & Stretch   -> Subtle tactile button/chip press deformation (non-distorting)
- * 2. Anticipation       -> Brief preparatory compression before execution / reveal
- * 3. Staging the Focus  -> Choreographed reveal hierarchy guiding eye to primary subject
- * 4. Pose to Pose       -> Explicit initial / active / exit states for UI transitions
- * 5. Follow Through     -> Spring settle & trailing secondary element arrival
- * 6. Slow In, Slow Out  -> Bespoke cubic-bezier deceleration curves
- * 7. Moving in Arcs     -> Curved SVG packet paths & orbital hub geometry
- * 8. Secondary Action   -> Reinforcing micro-feedback (status pulse, beam, history log)
- * 9. Snappy Timing      -> Fast 120-180ms controls; 400-650ms hero staging
- * 10. Executed Feedback -> Intentional highlight on completion (200 OK, copied, active stage)
+ * APIHub Motion Language based on the 10 Principles of Animation:
+ * 1. Squash & Stretch   : Subtle tactile button/chip press deformation (non-distorting)
+ * 2. Anticipation       : Brief preparatory compression before execution / reveal
+ * 3. Staging the Focus  : Choreographed reveal hierarchy guiding eye to primary subject
+ * 4. Pose to Pose       : Explicit initial / active / exit states for UI transitions
+ * 5. Follow Through     : Spring settle & trailing secondary element arrival
+ * 6. Slow In, Slow Out  : Bespoke cubic-bezier deceleration curves
+ * 7. Moving in Arcs     : Curved SVG packet paths & orbital hub geometry
+ * 8. Secondary Action   : Reinforcing micro-feedback (status pulse, beam, history log)
+ * 9. Snappy Timing      : Fast 120-180ms controls; 400-650ms hero staging
+ * 10. Executed Feedback : Intentional highlight on completion (200 OK, copied, active stage)
  */
 
 export const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -37,7 +37,6 @@ export const VIEWPORT_ONCE = {
   amount: 0.16,
 } as const;
 
-/** Principle 3 (Staging the Focus) & 6 (Slow In, Slow Out) */
 export const stagedContainerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
@@ -49,7 +48,6 @@ export const stagedContainerVariants: Variants = {
   },
 };
 
-/** Principle 4 (Pose to Pose) & 5 (Follow Through) */
 export const poseRevealVariants: Variants = {
   hidden: {
     opacity: 0,
@@ -67,7 +65,6 @@ export const poseRevealVariants: Variants = {
   },
 };
 
-/** Principle 8 (Secondary Action): Nested badge/icon trails parent card */
 export const secondaryTrailVariants: Variants = {
   hidden: { opacity: 0, y: 8 },
   visible: {
@@ -81,7 +78,6 @@ export const secondaryTrailVariants: Variants = {
   },
 };
 
-/** Principle 1 (Squash & Stretch) + Principle 9 (Snappy Timing) */
 export const tactileButtonMotion = {
   whileHover: {
     y: -1,
@@ -96,7 +92,6 @@ export const tactileButtonMotion = {
   },
 };
 
-/** Subtle card/chip tactile response */
 export const tactileChipMotion = {
   whileHover: {
     scale: 1.02,

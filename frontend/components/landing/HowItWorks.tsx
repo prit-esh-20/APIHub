@@ -6,7 +6,6 @@ import { Check, ChevronRight, Terminal } from "lucide-react";
 import { WORKFLOW_STEPS } from "./data";
 import {
   EASE_OUT_EXPO,
-  EASE_SNAPPY,
   poseRevealVariants,
   SPRING_FOLLOW_THROUGH,
   VIEWPORT_ONCE,
@@ -19,7 +18,7 @@ export function HowItWorks() {
     WORKFLOW_STEPS.find((item) => item.step === activeStep) ?? WORKFLOW_STEPS[0];
 
   return (
-    <section id="how-it-works" className="py-20 sm:py-24 lg:py-28 bg-canvas">
+    <section id="how-it-works" className="py-20 sm:py-24 lg:py-28 bg-bone">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="How it works"
@@ -46,18 +45,18 @@ export function HowItWorks() {
                   onClick={() => setActiveStep(item.step)}
                   className={`relative w-full text-left rounded-[13px] p-4 sm:p-5 border transition-colors focus-ring ${
                     isActive
-                      ? "bg-panel border-brand-purple/50 shadow-[0_12px_32px_-16px_rgba(139,92,246,0.45)]"
-                      : "bg-panel/45 border-line hover:bg-panel/80 hover:border-ink-subtle/50"
+                      ? "bg-surface border-ignition shadow-[0_8px_22px_-12px_rgba(23,24,27,0.14)]"
+                      : "bg-surface/80 border-border-light hover:bg-surface hover:border-graphite-subtle"
                   }`}
                 >
                   <div className="flex items-start gap-4">
                     <span
                       className={`w-8 h-8 rounded-[8px] flex items-center justify-center text-[12px] font-mono font-semibold shrink-0 border transition-colors ${
                         isActive
-                          ? "bg-brand-purple text-white border-white/20"
+                          ? "bg-ignition text-white border-ignition"
                           : isCompleted
-                          ? "bg-[#22C55E]/15 text-[#4ADE80] border-[#22C55E]/30"
-                          : "bg-elevated text-ink-muted border-line"
+                          ? "bg-[#ECFDF3] text-[#15803D] border-[#BBF7D0]"
+                          : "bg-soft-bone text-graphite-muted border-border-light"
                       }`}
                     >
                       {isCompleted ? (
@@ -69,29 +68,29 @@ export function HowItWorks() {
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-display text-[16px] sm:text-[17px] font-semibold text-ink-primary">
+                        <h3 className="font-display text-[16px] sm:text-[17px] font-semibold text-graphite">
                           {item.title}
                         </h3>
                         <ChevronRight
                           className={`w-4 h-4 shrink-0 transition-transform duration-150 ${
                             isActive
-                              ? "text-brand-cyan translate-x-0.5"
-                              : "text-ink-subtle"
+                              ? "text-ignition translate-x-0.5"
+                              : "text-graphite-muted"
                           }`}
                           aria-hidden="true"
                         />
                       </div>
-                      <p className="mt-1 text-[14px] text-ink-muted leading-relaxed">
+                      <p className="mt-1 text-[14px] text-graphite-muted leading-relaxed">
                         {item.description}
                       </p>
 
                       {/* Inline compact snippet on mobile/tablet */}
                       {isActive && (
-                        <div className="mt-3 lg:hidden rounded-[9px] bg-canvas border border-line p-3">
-                          <div className="text-[10px] font-mono uppercase tracking-wider text-brand-cyan mb-1.5">
+                        <div className="mt-3 lg:hidden rounded-[9px] bg-soft-bone border border-border-light p-3">
+                          <div className="text-[10px] font-mono uppercase tracking-wider text-ignition font-medium mb-1.5">
                             {item.detailLabel}
                           </div>
-                          <pre className="text-[11px] font-mono text-ink-secondary overflow-x-auto leading-relaxed">
+                          <pre className="text-[11px] font-mono text-graphite overflow-x-auto leading-relaxed">
                             <code>{item.snippet}</code>
                           </pre>
                         </div>
@@ -105,15 +104,15 @@ export function HowItWorks() {
 
           {/* Right: Sticky Live Step Blueprint (Desktop) */}
           <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-24">
-            <div className="rounded-[16px] bg-panel border border-line panel-bevel overflow-hidden">
-              <div className="px-5 py-3.5 bg-sidebar border-b border-line flex items-center justify-between">
+            <div className="rounded-[16px] bg-surface border border-border-light panel-bevel overflow-hidden">
+              <div className="px-5 py-3.5 bg-soft-bone border-b border-border-light flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-brand-cyan" aria-hidden="true" />
-                  <span className="text-[12px] font-mono text-ink-secondary">
+                  <Terminal className="w-4 h-4 text-ignition" aria-hidden="true" />
+                  <span className="text-[12px] font-mono text-graphite">
                     Step {current.number} / 07
                   </span>
                 </div>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-elevated text-brand-cyan border border-line">
+                <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-[6px] bg-orange-pale text-ignition border border-orange-border">
                   {current.detailLabel}
                 </span>
               </div>
@@ -127,23 +126,23 @@ export function HowItWorks() {
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
                   >
-                    <h4 className="font-display text-[20px] font-semibold text-ink-primary mb-2">
+                    <h4 className="font-display text-[20px] font-semibold text-graphite mb-2">
                       {current.title}
                     </h4>
-                    <p className="text-[14px] text-ink-muted leading-relaxed mb-5">
+                    <p className="text-[14px] text-graphite-muted leading-relaxed mb-5">
                       {current.description}
                     </p>
 
-                    <div className="rounded-[12px] bg-canvas border border-line p-4">
-                      <div className="flex items-center justify-between mb-2.5 pb-2 border-b border-line/70">
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-ink-subtle">
+                    <div className="rounded-[12px] bg-soft-bone border border-border-light p-4">
+                      <div className="flex items-center justify-between mb-2.5 pb-2 border-b border-border-light">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-graphite-muted">
                           Workspace State
                         </span>
-                        <span className="text-[10px] font-mono text-[#4ADE80]">
+                        <span className="text-[10px] font-mono font-medium text-[#15803D]">
                           Active Step
                         </span>
                       </div>
-                      <pre className="text-[12.5px] font-mono text-ink-secondary leading-[1.7] overflow-x-auto">
+                      <pre className="text-[12.5px] font-mono text-graphite leading-[1.7] overflow-x-auto">
                         <code>{current.snippet}</code>
                       </pre>
                     </div>
@@ -151,7 +150,7 @@ export function HowItWorks() {
                 </AnimatePresence>
 
                 {/* Step Progress Dots + Prev/Next */}
-                <div className="mt-6 pt-4 border-t border-line flex items-center justify-between">
+                <div className="mt-6 pt-4 border-t border-border-light flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     {WORKFLOW_STEPS.map((stepItem) => {
                       const active = stepItem.step === activeStep;
@@ -168,8 +167,8 @@ export function HowItWorks() {
                             transition={SPRING_FOLLOW_THROUGH}
                             className={`block h-1.5 rounded-full transition-colors ${
                               active
-                                ? "w-6 bg-brand-cyan"
-                                : "w-1.5 bg-line hover:bg-ink-subtle"
+                                ? "w-6 bg-ignition"
+                                : "w-1.5 bg-border-light hover:bg-graphite-subtle"
                             }`}
                           />
                         </button>
@@ -183,7 +182,7 @@ export function HowItWorks() {
                       onClick={() =>
                         setActiveStep((prev) => (prev > 1 ? prev - 1 : 7))
                       }
-                      className="px-3 py-1.5 rounded-[7px] bg-elevated hover:bg-[#232E45] border border-line text-[12px] font-mono text-ink-secondary transition-colors focus-ring"
+                      className="px-3 py-1.5 rounded-[7px] bg-surface hover:bg-soft-bone border border-border-light text-[12px] font-mono text-graphite transition-colors focus-ring"
                     >
                       Prev
                     </button>
@@ -192,7 +191,7 @@ export function HowItWorks() {
                       onClick={() =>
                         setActiveStep((prev) => (prev < 7 ? prev + 1 : 1))
                       }
-                      className="px-3 py-1.5 rounded-[7px] bg-brand-purple/20 hover:bg-brand-purple/30 border border-brand-purple/40 text-[12px] font-mono text-[#DDD6FE] transition-colors focus-ring"
+                      className="px-3 py-1.5 rounded-[7px] bg-ignition hover:bg-ignition-hover border border-ignition text-[12px] font-mono text-white transition-colors focus-ring"
                     >
                       Next
                     </button>

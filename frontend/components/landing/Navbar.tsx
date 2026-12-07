@@ -43,10 +43,10 @@ export function Navbar({
         initial={{ y: -16, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.42, ease: EASE_OUT_EXPO }}
-        className={`transition-all duration-200 ${
+        className={`transition-colors duration-200 ${
           scrolled
-            ? "bg-canvas/85 backdrop-blur-xl border-b border-line shadow-[0_14px_40px_-18px_rgba(2,6,23,0.9)]"
-            : "bg-transparent border-b border-transparent"
+            ? "bg-surface border-b border-border-light shadow-[0_2px_10px_rgba(23,24,27,0.06)]"
+            : "bg-bone border-b border-transparent"
         }`}
       >
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
@@ -74,13 +74,15 @@ export function Navbar({
                   onMouseEnter={() => setHoveredHref(link.href)}
                   onFocus={() => setHoveredHref(link.href)}
                   onBlur={() => setHoveredHref(null)}
-                  className="relative px-3.5 py-2 rounded-[8px] text-[14px] font-medium text-ink-secondary hover:text-ink-primary transition-colors duration-150 focus-ring"
+                  className="relative px-3.5 py-2 rounded-[8px] text-[14px] font-medium text-graphite-muted hover:text-graphite transition-colors duration-150 focus-ring"
                 >
                   {isHovered && (
                     <motion.span
                       layoutId="nav-hover-pill"
                       transition={SPRING_FOLLOW_THROUGH}
-                      className="absolute inset-0 rounded-[8px] bg-white/[0.06] border border-white/[0.06]"
+                      className={`absolute inset-0 rounded-[8px] border border-border-light ${
+                        scrolled ? "bg-soft-bone" : "bg-surface"
+                      }`}
                     />
                   )}
                   <span className="relative z-10">{link.label}</span>
@@ -114,7 +116,7 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
-            className="md:hidden w-11 h-11 rounded-[9px] flex items-center justify-center text-ink-secondary hover:text-ink-primary hover:bg-white/5 border border-transparent hover:border-line transition-colors focus-ring"
+            className="md:hidden w-11 h-11 rounded-[9px] flex items-center justify-center text-graphite-muted hover:text-graphite hover:bg-soft-bone border border-transparent hover:border-border-light transition-colors focus-ring"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -129,7 +131,7 @@ export function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.18, ease: EASE_SNAPPY }}
-            className="md:hidden bg-panel/95 backdrop-blur-xl border-b border-line px-4 pt-3 pb-6 shadow-2xl"
+            className="md:hidden bg-surface border-b border-border-light px-4 pt-3 pb-6 shadow-[0_12px_28px_rgba(23,24,27,0.1)]"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1 mb-5">
               {NAV_LINKS.map((link) => (
@@ -137,14 +139,14 @@ export function Navbar({
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="min-h-[44px] px-3 flex items-center rounded-[9px] text-[15px] font-medium text-ink-secondary hover:text-ink-primary hover:bg-white/5 transition-colors focus-ring"
+                  className="min-h-[44px] px-3 flex items-center rounded-[9px] text-[15px] font-medium text-graphite-muted hover:text-graphite hover:bg-soft-bone transition-colors focus-ring"
                 >
                   {link.label}
                 </a>
               ))}
             </nav>
 
-            <div className="grid grid-cols-2 gap-2.5 pt-3 border-t border-line">
+            <div className="grid grid-cols-2 gap-2.5 pt-3 border-t border-border-light">
               <TactileButton
                 variant="secondary"
                 size="md"

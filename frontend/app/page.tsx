@@ -28,10 +28,10 @@ export default function LandingPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-canvas text-ink-primary flex flex-col">
+      <div className="min-h-screen bg-bone text-graphite flex flex-col">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-[8px] focus:bg-brand-purple focus:text-white focus:text-[13px] focus:font-medium"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-[8px] focus:bg-ignition focus:text-white focus:text-[13px] focus:font-medium"
         >
           Skip to main content
         </a>

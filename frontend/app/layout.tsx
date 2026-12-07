@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "APIHub — Your APIs. One Hub.",
+  title: "APIHub | Your APIs. One Hub.",
   description:
     "Build APIs. Test them. Automate workflows. Manage the entire API lifecycle in one unified workspace.",
 };
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0B0F19",
+  themeColor: "#ECE8E1",
 };
 
 export default function RootLayout({
@@ -19,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -32,7 +32,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-canvas text-ink-primary font-sans antialiased selection:bg-brand-purple/30 selection:text-ink-primary">
+      <body className="bg-bone text-graphite font-sans antialiased selection:bg-orange-pale selection:text-graphite">
         {children}
       </body>
     </html>

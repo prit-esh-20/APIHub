@@ -31,7 +31,7 @@ export const INFO_MODAL_ENTRIES: Record<string, InfoModalContent> = {
     bullets: [
       "Frontend: Next.js, React, TypeScript, Tailwind CSS, Framer Motion",
       "Planned Backend: Node.js, Express, Zod validation, JWT + HTTP-only cookies",
-      "Security-first execution: SSRF protection, URL validation, timeouts & secret masking",
+      "Security-first execution: SSRF protection, URL validation, timeouts and secret masking",
     ],
   },
   changelog: {
@@ -40,8 +40,8 @@ export const INFO_MODAL_ENTRIES: Record<string, InfoModalContent> = {
     body: "Public Beta focuses on the essential daily API workspace before expanding into automated testing, workflows, mocking, docs, and monitoring.",
     bullets: [
       "Beta MVP: Request Builder, Collections, Environments, Auth, Response Viewer, History",
-      "V1.1 Planned: Automated API Testing & Assertions",
-      "V1.2–V2 Planned: Request Chaining, Visual Workflows, Mocking, Docs, Monitoring",
+      "V1.1 Planned: Automated API Testing and Assertions",
+      "V1.2 to V2 Planned: Request Chaining, Visual Workflows, Mocking, Docs, Monitoring",
     ],
   },
   status: {
@@ -49,14 +49,14 @@ export const INFO_MODAL_ENTRIES: Record<string, InfoModalContent> = {
     badge: "Operational",
     body: "Frontend landing workspace is live. Backend execution workers and scheduled monitoring checks will appear here in V2.",
     bullets: [
-      "Web Landing & Workspace Preview: Operational",
+      "Web Landing and Workspace Preview: Operational",
       "Backend Execution Engine: Scheduled for backend integration phase",
     ],
   },
   about: {
     title: "About APIHub",
     badge: "Product Vision",
-    body: "Developers shouldn't juggle separate tools for sending requests, automating flows, mocking endpoints, writing docs, and monitoring uptime.",
+    body: "Developers should not juggle separate tools for sending requests, automating flows, mocking endpoints, writing docs, and monitoring uptime.",
     bullets: [
       "Tagline: Your APIs. One Hub.",
       "Core Principle: Simple on the surface, powerful underneath.",
@@ -68,7 +68,7 @@ export const INFO_MODAL_ENTRIES: Record<string, InfoModalContent> = {
     body: "APIHub is being built iteratively with feedback from full-stack, backend, and QA engineers.",
     bullets: [
       "Use 'Get started free' to preview onboarding for the Beta workspace.",
-      "Follow repository milestones for upcoming V1.1–V2 releases.",
+      "Follow repository milestones for upcoming V1.1 to V2 releases.",
     ],
   },
   privacy: {
@@ -94,9 +94,9 @@ export const INFO_MODAL_ENTRIES: Record<string, InfoModalContent> = {
     badge: "Trust & Safety",
     body: "Because APIHub executes user-configured HTTP requests via its backend, strict network and input protections are built into the specification.",
     bullets: [
-      "URL validation & SSRF protection against private/internal network targets",
-      "Request timeouts, response-size limits & rate limiting",
-      "Secret masking, password hashing & HTTP-only cookie auth",
+      "URL validation and SSRF protection against private or internal network targets",
+      "Request timeouts, response-size limits and rate limiting",
+      "Secret masking, password hashing and HTTP-only cookie auth",
     ],
   },
 };
@@ -133,7 +133,7 @@ export function InfoModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#050810]/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-graphite-deep/55"
           />
 
           <motion.div
@@ -141,17 +141,17 @@ export function InfoModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={SPRING_FOLLOW_THROUGH}
-            className="relative z-10 w-full max-w-[480px] rounded-[16px] bg-panel border border-line panel-bevel p-6 sm:p-7"
+            className="relative z-10 w-full max-w-[480px] rounded-[16px] bg-surface border border-border-light panel-bevel p-6 sm:p-7"
           >
             <div className="flex items-center justify-between gap-3 mb-4">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-brand-cyan/12 text-brand-cyan border border-brand-cyan/25">
+              <span className="px-2.5 py-0.5 rounded-[6px] text-[11px] font-mono font-medium bg-orange-pale text-ignition border border-orange-border">
                 {entry.badge}
               </span>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close details dialog"
-                className="w-9 h-9 rounded-[8px] flex items-center justify-center text-ink-muted hover:text-ink-primary hover:bg-white/5 focus-ring"
+                className="w-9 h-9 rounded-[8px] flex items-center justify-center text-graphite-muted hover:text-graphite hover:bg-soft-bone focus-ring"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -159,11 +159,11 @@ export function InfoModal({
 
             <h3
               id="info-modal-title"
-              className="font-display text-[22px] font-semibold text-ink-primary mb-2"
+              className="font-display text-[22px] font-semibold text-graphite mb-2"
             >
               {entry.title}
             </h3>
-            <p className="text-[14px] text-ink-muted leading-relaxed mb-4">
+            <p className="text-[14px] text-graphite-muted leading-relaxed mb-4">
               {entry.body}
             </p>
 
@@ -171,7 +171,7 @@ export function InfoModal({
               {entry.bullets.map((bullet) => (
                 <li
                   key={bullet}
-                  className="text-[13px] font-mono text-ink-secondary bg-canvas border border-line/80 rounded-[8px] px-3 py-2"
+                  className="text-[13px] font-mono text-graphite bg-soft-bone border border-border-light rounded-[8px] px-3 py-2"
                 >
                   {bullet}
                 </li>

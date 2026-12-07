@@ -154,7 +154,7 @@ export function ProductPreview() {
   return (
     <section
       id="workspace"
-      className="relative py-20 sm:py-24 lg:py-28 bg-canvas-deep border-y border-line/70"
+      className="relative py-20 sm:py-24 lg:py-28 bg-soft-bone border-y border-border-light"
     >
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -169,29 +169,33 @@ export function ProductPreview() {
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT_ONCE}
-          className="rounded-[18px] bg-panel border border-line panel-bevel overflow-hidden"
+          className="rounded-[18px] bg-surface border border-border-light panel-bevel overflow-hidden"
         >
           {/* Application Title Bar & Environment Switcher */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-sidebar border-b border-line">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-soft-bone border-b border-border-light">
             <div className="flex items-center gap-3 min-w-0">
               <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]/75" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]/75" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E]/75" />
+                <span className="w-2.5 h-2.5 rounded-full bg-border-light border border-graphite-subtle/40" />
+                <span className="w-2.5 h-2.5 rounded-full bg-border-light border border-graphite-subtle/40" />
+                <span className="w-2.5 h-2.5 rounded-full bg-ignition" />
               </div>
-              <div className="h-4 w-px bg-line hidden sm:block" />
-              <span className="text-[12px] font-mono text-ink-secondary truncate">
-                Workspace / <strong className="text-ink-primary font-medium">Payments Core API</strong>
+              <div className="h-4 w-px bg-border-light hidden sm:block" />
+              <span className="text-[12px] font-mono text-graphite-muted truncate">
+                Workspace /{" "}
+                <strong className="text-graphite font-medium">Payments Core API</strong>
               </span>
             </div>
 
             {/* Environment Selector */}
             <div
-              className="flex items-center gap-1 p-1 rounded-[9px] bg-canvas border border-line"
+              className="flex items-center gap-1 p-1 rounded-[9px] bg-bone/75 border border-border-light"
               role="group"
               aria-label="Active environment"
             >
-              <Globe className="w-3.5 h-3.5 text-ink-muted ml-2 mr-1 hidden sm:block" aria-hidden="true" />
+              <Globe
+                className="w-3.5 h-3.5 text-graphite-muted ml-2 mr-1 hidden sm:block"
+                aria-hidden="true"
+              />
               {(Object.keys(ENVIRONMENTS) as EnvironmentKey[]).map((key) => {
                 const item = ENVIRONMENTS[key];
                 const isActive = selectedEnv === key;
@@ -202,15 +206,15 @@ export function ProductPreview() {
                     onClick={() => setSelectedEnv(key)}
                     className={`relative px-2.5 py-1 rounded-[6px] text-[11px] font-mono font-medium transition-colors focus-ring ${
                       isActive
-                        ? "text-ink-primary"
-                        : "text-ink-muted hover:text-ink-secondary"
+                        ? "text-graphite"
+                        : "text-graphite-muted hover:text-graphite"
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="preview-env-pill"
                         transition={SPRING_FOLLOW_THROUGH}
-                        className="absolute inset-0 rounded-[6px] bg-elevated border border-white/10"
+                        className="absolute inset-0 rounded-[6px] bg-surface border border-border-light shadow-[0_1px_2px_rgba(23,24,27,0.06)]"
                       />
                     )}
                     <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -231,9 +235,9 @@ export function ProductPreview() {
           {/* Main Workspace Split */}
           <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[540px]">
             {/* Left Sidebar: Collections & History */}
-            <aside className="lg:col-span-4 xl:col-span-3 border-b lg:border-b-0 lg:border-r border-line bg-sidebar/70 flex flex-col">
+            <aside className="lg:col-span-4 xl:col-span-3 border-b lg:border-b-0 lg:border-r border-border-light bg-soft-bone/65 flex flex-col">
               {/* Sidebar Tabs */}
-              <div className="grid grid-cols-2 border-b border-line px-2 pt-2 gap-1">
+              <div className="grid grid-cols-2 border-b border-border-light px-2 pt-2 gap-1 bg-surface/50">
                 {(
                   [
                     { id: "collections", label: "Collections", icon: Folder },
@@ -249,8 +253,8 @@ export function ProductPreview() {
                       onClick={() => setSidebarTab(tab.id)}
                       className={`relative pb-2.5 pt-1.5 px-2 flex items-center justify-center gap-1.5 text-[12px] font-medium transition-colors focus-ring ${
                         active
-                          ? "text-ink-primary"
-                          : "text-ink-muted hover:text-ink-secondary"
+                          ? "text-graphite"
+                          : "text-graphite-muted hover:text-graphite"
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -259,7 +263,7 @@ export function ProductPreview() {
                         <motion.span
                           layoutId="preview-sidebar-underline"
                           transition={SPRING_FOLLOW_THROUGH}
-                          className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-brand-cyan"
+                          className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-ignition"
                         />
                       )}
                     </button>
@@ -291,33 +295,33 @@ export function ProductPreview() {
                                   [folderName]: !isOpen,
                                 }))
                               }
-                              className="w-full flex items-center gap-2 px-2 py-1.5 rounded-[7px] text-[12px] font-medium text-ink-secondary hover:text-ink-primary hover:bg-white/[0.04] transition-colors focus-ring"
+                              className="w-full flex items-center gap-2 px-2 py-1.5 rounded-[7px] text-[12px] font-medium text-graphite hover:bg-surface transition-colors focus-ring"
                             >
                               <ChevronRight
-                                className={`w-3.5 h-3.5 text-ink-muted transition-transform duration-150 ${
+                                className={`w-3.5 h-3.5 text-graphite-muted transition-transform duration-150 ${
                                   isOpen ? "rotate-90" : ""
                                 }`}
                                 aria-hidden="true"
                               />
                               {isOpen ? (
                                 <FolderOpen
-                                  className="w-3.5 h-3.5 text-brand-purple"
+                                  className="w-3.5 h-3.5 text-ignition"
                                   aria-hidden="true"
                                 />
                               ) : (
                                 <Folder
-                                  className="w-3.5 h-3.5 text-ink-muted"
+                                  className="w-3.5 h-3.5 text-graphite-muted"
                                   aria-hidden="true"
                                 />
                               )}
                               <span>{folderName}</span>
-                              <span className="ml-auto text-[10px] font-mono text-ink-subtle">
+                              <span className="ml-auto text-[10px] font-mono text-graphite-muted">
                                 {requests.length}
                               </span>
                             </button>
 
                             {isOpen && (
-                              <div className="mt-1 ml-3 pl-2.5 border-l border-line space-y-1">
+                              <div className="mt-1 ml-3 pl-2.5 border-l border-border-light space-y-1">
                                 {requests.map((req) => {
                                   const isSelected = req.id === activeRequest.id;
                                   return (
@@ -327,8 +331,8 @@ export function ProductPreview() {
                                       onClick={() => handleSelectRequest(req)}
                                       className={`w-full flex items-center gap-2 px-2 py-2 rounded-[7px] text-left transition-colors focus-ring ${
                                         isSelected
-                                          ? "bg-brand-purple/15 border border-brand-purple/30 text-ink-primary"
-                                          : "border border-transparent text-ink-muted hover:text-ink-primary hover:bg-white/[0.04]"
+                                          ? "bg-orange-pale border border-orange-border text-graphite"
+                                          : "border border-transparent text-graphite-muted hover:text-graphite hover:bg-surface"
                                       }`}
                                     >
                                       <MethodBadge method={req.method} compact />
@@ -359,18 +363,18 @@ export function ProductPreview() {
                           initial={idx === 0 ? { opacity: 0, y: -6 } : false}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
-                          className="p-2.5 rounded-[8px] bg-canvas/70 border border-line/80"
+                          className="p-2.5 rounded-[8px] bg-surface border border-border-light"
                         >
                           <div className="flex items-center justify-between gap-2 mb-1">
                             <MethodBadge method={item.method} compact />
-                            <span className="text-[11px] font-mono text-[#4ADE80] tabular-nums">
-                              {item.status} · {item.durationMs}ms
+                            <span className="text-[11px] font-mono text-[#15803D] font-medium tabular-nums">
+                              {item.status} | {item.durationMs}ms
                             </span>
                           </div>
-                          <div className="text-[11px] font-mono text-ink-secondary truncate">
+                          <div className="text-[11px] font-mono text-graphite truncate">
                             {item.path}
                           </div>
-                          <div className="text-[10px] font-mono text-ink-subtle mt-1 flex items-center gap-1">
+                          <div className="text-[10px] font-mono text-graphite-muted mt-1 flex items-center gap-1">
                             <Clock className="w-2.5 h-2.5" aria-hidden="true" />
                             <span>{item.timestamp}</span>
                           </div>
@@ -383,12 +387,12 @@ export function ProductPreview() {
             </aside>
 
             {/* Right Main Area: Request Builder + Response Viewer */}
-            <div className="lg:col-span-8 xl:col-span-9 flex flex-col min-w-0">
+            <div className="lg:col-span-8 xl:col-span-9 flex flex-col min-w-0 bg-surface">
               {/* URL Bar + Method Selector + Send */}
-              <div className="p-4 sm:p-5 border-b border-line bg-panel">
+              <div className="p-4 sm:p-5 border-b border-border-light bg-surface">
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                   {/* Method Selector */}
-                  <div className="flex items-center gap-1 p-1 rounded-[9px] bg-canvas border border-line overflow-x-auto">
+                  <div className="flex items-center gap-1 p-1 rounded-[9px] bg-soft-bone border border-border-light overflow-x-auto">
                     {HTTP_METHODS.map((method) => {
                       const active = activeMethod === method;
                       return (
@@ -398,8 +402,8 @@ export function ProductPreview() {
                           onClick={() => setOverrideMethod(method)}
                           className={`relative px-2 py-1 rounded-[6px] text-[11px] font-mono font-semibold transition-colors focus-ring shrink-0 ${
                             active
-                              ? "text-ink-primary bg-elevated border border-white/10"
-                              : "text-ink-muted hover:text-ink-secondary"
+                              ? "text-graphite bg-surface border border-border-light shadow-[0_1px_2px_rgba(23,24,27,0.06)]"
+                              : "text-graphite-muted hover:text-graphite"
                           }`}
                         >
                           {method}
@@ -409,23 +413,23 @@ export function ProductPreview() {
                   </div>
 
                   {/* URL Display with live env variable resolution */}
-                  <div className="flex-1 min-w-0 h-10 px-3 rounded-[9px] bg-canvas border border-line flex items-center gap-1.5 overflow-x-auto workspace-scroll">
-                    <span className="text-[12px] font-mono px-1.5 py-0.5 rounded bg-brand-cyan/12 text-brand-cyan border border-brand-cyan/25 shrink-0">
+                  <div className="flex-1 min-w-0 h-10 px-3 rounded-[9px] bg-soft-bone border border-border-light flex items-center gap-1.5 overflow-x-auto workspace-scroll">
+                    <span className="text-[12px] font-mono px-1.5 py-0.5 rounded bg-orange-pale text-ignition border border-orange-border shrink-0">
                       {env.baseUrl}
                     </span>
-                    <span className="text-[13px] font-mono text-ink-primary whitespace-nowrap">
+                    <span className="text-[13px] font-mono text-graphite whitespace-nowrap">
                       {activeRequest.path}
-                      <span className="text-ink-muted">{enabledQueryString}</span>
+                      <span className="text-graphite-muted">{enabledQueryString}</span>
                     </span>
                   </div>
 
-                  {/* Send CTA (Anticipation + Squash & Stretch + Executed Feedback) */}
+                  {/* Send CTA (Ignition Orange) */}
                   <motion.button
                     type="button"
                     onClick={handleSendRequest}
                     disabled={isSending}
                     {...tactileButtonMotion}
-                    className="h-10 px-5 rounded-[9px] bg-brand-purple hover:bg-brand-purple-hover text-white font-medium text-[13px] inline-flex items-center justify-center gap-2 border border-white/15 shadow-[0_8px_24px_-8px_rgba(139,92,246,0.65)] shrink-0 focus-ring disabled:opacity-75"
+                    className="h-10 px-5 rounded-[9px] bg-ignition hover:bg-ignition-hover active:bg-ignition-active text-white font-medium text-[13px] inline-flex items-center justify-center gap-2 border border-ignition shadow-[0_1px_2px_rgba(23,24,27,0.12)] shrink-0 focus-ring disabled:opacity-75"
                   >
                     {isSending ? (
                       <>
@@ -442,7 +446,7 @@ export function ProductPreview() {
                 </div>
 
                 {/* Request Configuration Tabs */}
-                <div className="mt-4 flex items-center gap-1 border-b border-line overflow-x-auto">
+                <div className="mt-4 flex items-center gap-1 border-b border-border-light overflow-x-auto">
                   {(
                     [
                       { id: "params", label: `Params (${activeRequest.params.length})` },
@@ -459,8 +463,8 @@ export function ProductPreview() {
                         onClick={() => setRequestTab(tab.id)}
                         className={`relative px-3 py-2 text-[12px] font-medium whitespace-nowrap transition-colors focus-ring ${
                           active
-                            ? "text-ink-primary"
-                            : "text-ink-muted hover:text-ink-secondary"
+                            ? "text-graphite"
+                            : "text-graphite-muted hover:text-graphite"
                         }`}
                       >
                         {tab.label}
@@ -468,7 +472,7 @@ export function ProductPreview() {
                           <motion.span
                             layoutId="preview-req-tab"
                             transition={SPRING_FOLLOW_THROUGH}
-                            className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-brand-purple"
+                            className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-ignition"
                           />
                         )}
                       </button>
@@ -488,7 +492,7 @@ export function ProductPreview() {
                         transition={{ duration: 0.14 }}
                       >
                         {activeRequest.params.length === 0 ? (
-                          <p className="text-[12px] font-mono text-ink-muted py-4">
+                          <p className="text-[12px] font-mono text-graphite-muted py-4">
                             No query parameters configured for this endpoint.
                           </p>
                         ) : (
@@ -500,7 +504,7 @@ export function ProductPreview() {
                               return (
                                 <div
                                   key={param.key}
-                                  className="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-[7px] bg-canvas/70 border border-line/70 text-[12px] font-mono"
+                                  className="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-[7px] bg-soft-bone border border-border-light text-[12px] font-mono"
                                 >
                                   <div className="col-span-5 flex items-center gap-2 min-w-0">
                                     <input
@@ -510,19 +514,19 @@ export function ProductPreview() {
                                         handleToggleParam(param.key, param.enabled)
                                       }
                                       aria-label={`Toggle parameter ${param.key}`}
-                                      className="accent-brand-cyan rounded cursor-pointer"
+                                      className="accent-ignition rounded cursor-pointer"
                                     />
                                     <span
                                       className={`truncate ${
                                         isDisabled
-                                          ? "text-ink-subtle line-through"
-                                          : "text-ink-secondary"
+                                          ? "text-graphite-subtle line-through"
+                                          : "text-graphite"
                                       }`}
                                     >
                                       {param.key}
                                     </span>
                                   </div>
-                                  <div className="col-span-7 text-brand-cyan truncate">
+                                  <div className="col-span-7 text-ignition truncate">
                                     {param.value}
                                   </div>
                                 </div>
@@ -545,12 +549,12 @@ export function ProductPreview() {
                         {activeRequest.headers.map((header) => (
                           <div
                             key={header.key}
-                            className="grid grid-cols-12 gap-2 px-3 py-1.5 rounded-[7px] bg-canvas/70 border border-line/70 text-[12px] font-mono"
+                            className="grid grid-cols-12 gap-2 px-3 py-1.5 rounded-[7px] bg-soft-bone border border-border-light text-[12px] font-mono"
                           >
-                            <span className="col-span-5 text-ink-secondary truncate">
+                            <span className="col-span-5 text-graphite-muted truncate">
                               {header.key}
                             </span>
-                            <span className="col-span-7 text-ink-primary truncate">
+                            <span className="col-span-7 text-graphite truncate">
                               {header.value.replace("{{TOKEN}}", env.token)}
                             </span>
                           </div>
@@ -565,24 +569,24 @@ export function ProductPreview() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.14 }}
-                        className="p-3 rounded-[9px] bg-canvas/70 border border-line/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        className="p-3 rounded-[9px] bg-soft-bone border border-border-light flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-[8px] bg-brand-purple/15 border border-brand-purple/30 flex items-center justify-center text-brand-purple">
+                          <div className="w-8 h-8 rounded-[8px] bg-orange-pale border border-orange-border flex items-center justify-center text-ignition">
                             <Shield className="w-4 h-4" aria-hidden="true" />
                           </div>
                           <div>
-                            <div className="text-[12px] font-medium text-ink-primary">
+                            <div className="text-[12px] font-medium text-graphite">
                               {activeRequest.authType}
                             </div>
-                            <div className="text-[11px] font-mono text-ink-muted">
-                              Supported in Beta: No Auth · Bearer Token · Basic Auth
+                            <div className="text-[11px] font-mono text-graphite-muted">
+                              Supported in Beta: No Auth | Bearer Token | Basic Auth
                             </div>
                           </div>
                         </div>
                         {activeRequest.authType === "Bearer Token" && (
-                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[7px] bg-elevated border border-line text-[11px] font-mono text-brand-cyan">
-                            <KeyRound className="w-3 h-3" aria-hidden="true" />
+                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[7px] bg-surface border border-border-light text-[11px] font-mono text-graphite">
+                            <KeyRound className="w-3 h-3 text-ignition" aria-hidden="true" />
                             <span>Bearer {env.token}</span>
                           </div>
                         )}
@@ -597,7 +601,7 @@ export function ProductPreview() {
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.14 }}
                       >
-                        <pre className="p-3 rounded-[9px] bg-canvas/80 border border-line/80 text-[12px] font-mono text-ink-secondary overflow-x-auto leading-relaxed">
+                        <pre className="p-3 rounded-[9px] bg-soft-bone border border-border-light text-[12px] font-mono text-graphite overflow-x-auto leading-relaxed">
                           {activeRequest.body ??
                             `// ${activeMethod} requests typically use query parameters instead of a JSON body.`}
                         </pre>
@@ -607,8 +611,8 @@ export function ProductPreview() {
                 </div>
               </div>
 
-              {/* Execution Signal Divider (Principle 8: Secondary Action) */}
-              <div className="relative h-0.5 bg-line overflow-hidden">
+              {/* Execution Signal Divider */}
+              <div className="relative h-0.5 bg-border-light overflow-hidden">
                 <AnimatePresence>
                   {isSending && (
                     <motion.div
@@ -616,17 +620,17 @@ export function ProductPreview() {
                       animate={{ x: "100%" }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.34, ease: "easeInOut" }}
-                      className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-brand-cyan to-brand-purple"
+                      className="absolute inset-y-0 w-1/2 bg-ignition"
                     />
                   )}
                 </AnimatePresence>
               </div>
 
               {/* Response Viewer */}
-              <div className="p-4 sm:p-5 bg-canvas-deep/60 flex-1 flex flex-col">
+              <div className="p-4 sm:p-5 bg-soft-bone/45 flex-1 flex flex-col">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                   <div className="flex items-center gap-3">
-                    <span className="text-[12px] font-mono font-medium uppercase tracking-wider text-ink-muted">
+                    <span className="text-[12px] font-mono font-medium uppercase tracking-wider text-graphite-muted">
                       Response
                     </span>
                     <div className="flex items-center gap-1">
@@ -637,8 +641,8 @@ export function ProductPreview() {
                           onClick={() => setResponseTab(tab)}
                           className={`px-2.5 py-1 rounded-[6px] text-[11px] font-medium capitalize transition-colors focus-ring ${
                             responseTab === tab
-                              ? "bg-elevated text-ink-primary border border-white/10"
-                              : "text-ink-muted hover:text-ink-secondary"
+                              ? "bg-surface text-graphite border border-border-light shadow-[0_1px_2px_rgba(23,24,27,0.05)]"
+                              : "text-graphite-muted hover:text-graphite"
                           }`}
                         >
                           {tab}
@@ -647,34 +651,34 @@ export function ProductPreview() {
                     </div>
                   </div>
 
-                  {/* Response Telemetry Badges (Principle 10: Executed Feedback) */}
+                  {/* Response Telemetry Badges */}
                   <div className="flex items-center gap-2 flex-wrap">
                     <motion.span
                       key={`${activeRequest.id}-${executionCount}`}
                       initial={{ scale: 0.92, opacity: 0.7 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={SPRING_FOLLOW_THROUGH}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[7px] bg-[#22C55E]/12 border border-[#22C55E]/25 text-[#4ADE80] text-[11px] font-mono font-semibold tabular-nums"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[7px] bg-[#ECFDF3] border border-[#BBF7D0] text-[#15803D] text-[11px] font-mono font-semibold tabular-nums"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" aria-hidden="true" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#15803D]" aria-hidden="true" />
                       {activeRequest.responseStatus} {activeRequest.responseStatusText}
                     </motion.span>
-                    <span className="px-2 py-1 rounded-[7px] bg-panel border border-line text-[11px] font-mono text-ink-secondary tabular-nums">
+                    <span className="px-2 py-1 rounded-[7px] bg-surface border border-border-light text-[11px] font-mono text-graphite tabular-nums">
                       {displayedLatency} ms
                     </span>
-                    <span className="px-2 py-1 rounded-[7px] bg-panel border border-line text-[11px] font-mono text-ink-muted tabular-nums">
+                    <span className="px-2 py-1 rounded-[7px] bg-surface border border-border-light text-[11px] font-mono text-graphite-muted tabular-nums">
                       {activeRequest.responseSize}
                     </span>
                     <button
                       type="button"
                       onClick={handleCopyResponse}
                       aria-label="Copy response JSON"
-                      className="h-7 px-2.5 rounded-[7px] bg-panel hover:bg-elevated border border-line text-[11px] font-mono text-ink-secondary hover:text-ink-primary inline-flex items-center gap-1.5 transition-colors focus-ring"
+                      className="h-7 px-2.5 rounded-[7px] bg-surface hover:bg-soft-bone border border-border-light text-[11px] font-mono text-graphite inline-flex items-center gap-1.5 transition-colors focus-ring"
                     >
                       {copied ? (
                         <>
-                          <Check className="w-3 h-3 text-[#4ADE80]" aria-hidden="true" />
-                          <span className="text-[#4ADE80]">Copied</span>
+                          <Check className="w-3 h-3 text-[#15803D]" aria-hidden="true" />
+                          <span className="text-[#15803D]">Copied</span>
                         </>
                       ) : (
                         <>
@@ -687,9 +691,9 @@ export function ProductPreview() {
                 </div>
 
                 {/* Response Body / Headers Output */}
-                <div className="flex-1 rounded-[11px] bg-canvas border border-line/90 p-3.5 overflow-x-auto workspace-scroll">
+                <div className="flex-1 rounded-[11px] bg-soft-bone border border-border-light p-3.5 overflow-x-auto workspace-scroll">
                   {responseTab === "body" ? (
-                    <pre className="text-[12px] sm:text-[13px] font-mono leading-[1.65] text-ink-secondary">
+                    <pre className="text-[12px] sm:text-[13px] font-mono leading-[1.65] text-graphite">
                       <code>{resolvedResponseBody}</code>
                     </pre>
                   ) : (
@@ -697,12 +701,12 @@ export function ProductPreview() {
                       {activeRequest.responseHeaders.map((h) => (
                         <div
                           key={h.key}
-                          className="grid grid-cols-12 gap-2 text-[12px] font-mono py-1 border-b border-line/50 last:border-0"
+                          className="grid grid-cols-12 gap-2 text-[12px] font-mono py-1 border-b border-border-light last:border-0"
                         >
-                          <span className="col-span-4 text-brand-cyan truncate">
+                          <span className="col-span-4 text-ignition truncate">
                             {h.key}
                           </span>
-                          <span className="col-span-8 text-ink-secondary break-all">
+                          <span className="col-span-8 text-graphite break-all">
                             {h.value}
                           </span>
                         </div>

@@ -1,44 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  /* Core Surfaces (Dark Obsidian Developer Palette) */
-  --color-canvas: #0b0f19;
-  --color-canvas-deep: #070a12;
-  --color-sidebar: #111827;
-  --color-panel: #151c2c;
-  --color-elevated: #1b2436;
-  --color-line: #263247;
+  /* Primary Brand Colors: Graphite x Bone x Ignition Orange */
+  --color-graphite: #17181b;
+  --color-bone: #ece8e1;
+  --color-ignition: #ff5a1f;
+  --color-ignition-hover: #e94c16;
+  --color-ignition-active: #d94212;
 
-  /* Text Hierarchy */
-  --color-ink-primary: #f8fafc;
-  --color-ink-secondary: #cbd5e1;
-  --color-ink-muted: #94a3b8;
-  --color-ink-subtle: #64748b;
+  /* Supporting Neutral & Accent Tokens */
+  --color-surface: #ffffff;
+  --color-soft-bone: #f5f2ed;
+  --color-border-light: #d9d4cc;
+  --color-graphite-muted: #626262;
+  --color-graphite-subtle: #858585;
+  --color-graphite-deep: #101114;
+  --color-orange-pale: #fff0e9;
+  --color-orange-border: #ffc4ae;
 
-  /* Brand Accents */
-  --color-brand-purple: #8b5cf6;
-  --color-brand-purple-hover: #7c3aed;
-  --color-brand-cyan: #22d3ee;
-
-  /* HTTP Method Semantics */
-  --color-method-get: #22c55e;
-  --color-method-post: #f59e0b;
-  --color-method-put: #3b82f6;
-  --color-method-patch: #a855f7;
-  --color-method-delete: #ef4444;
-
-  /* Lifecycle / Feature Accents */
-  --color-stage-testing: #ec4899;
-  --color-stage-mocking: #14b8a6;
-  --color-stage-monitoring: #f97316;
-  --color-stage-docs: #3b82f6;
+  /* Semantic Status Tokens (Restrained Light Theme) */
+  --color-status-success: #15803d;
+  --color-status-success-bg: #ecfdf3;
+  --color-status-success-border: #bbf7d0;
+  --color-status-warning: #b45309;
+  --color-status-warning-bg: #fef3c7;
+  --color-status-warning-border: #fde68a;
+  --color-status-error: #b91c1c;
+  --color-status-error-bg: #fef2f2;
+  --color-status-error-border: #fecaca;
 
   /* Typography */
   --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Spacing & Radii */
+  /* Radii */
   --radius-control: 8px;
   --radius-card: 12px;
   --radius-panel: 16px;
@@ -47,19 +43,19 @@
 @layer base {
   * {
     box-sizing: border-box;
-    border-color: rgba(148, 163, 184, 0.14);
+    border-color: #d9d4cc;
   }
 
   html {
-    background-color: #0b0f19;
-    color: #f8fafc;
+    background-color: #ece8e1;
+    color: #17181b;
     font-family: var(--font-sans);
     overflow-x: clip;
   }
 
   body {
-    background-color: #0b0f19;
-    color: #f8fafc;
+    background-color: #ece8e1;
+    color: #17181b;
     font-size: 16px;
     line-height: 1.6;
     margin: 0;
@@ -88,24 +84,25 @@
   }
 }
 
-/* Precision architectural grid and subtle ambient surfaces */
+/* Precision architectural grid on warm Bone surface */
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(23, 24, 27, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 24, 27, 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
+/* Neutral surface elevation hierarchy */
 .panel-bevel {
   box-shadow:
-    inset 0 1px 0 0 rgba(248, 250, 252, 0.06),
-    0 20px 50px -15px rgba(2, 6, 23, 0.7);
+    0 1px 2px rgba(23, 24, 27, 0.04),
+    0 14px 34px -14px rgba(23, 24, 27, 0.1);
 }
 
 .card-bevel {
   box-shadow:
-    inset 0 1px 0 0 rgba(248, 250, 252, 0.05),
-    0 10px 30px -12px rgba(2, 6, 23, 0.55);
+    0 1px 2px rgba(23, 24, 27, 0.04),
+    0 6px 18px -10px rgba(23, 24, 27, 0.07);
 }
 
 .tabular-nums {
@@ -113,11 +110,11 @@
 }
 
 .focus-ring:focus-visible {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid #ff5a1f;
   outline-offset: 2px;
 }
 
-/* Custom thin dark scrollbar for code / workspace preview */
+/* Subtle light scrollbar for code and workspace containers */
 .workspace-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -126,9 +123,9 @@
   background: transparent;
 }
 .workspace-scroll::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.2);
+  background: rgba(23, 24, 27, 0.18);
   border-radius: 9999px;
 }
 .workspace-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(23, 24, 27, 0.32);
 }

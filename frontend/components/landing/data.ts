@@ -89,7 +89,7 @@ export const ENVIRONMENTS: Record<EnvironmentKey, EnvironmentConfig> = {
     shortLabel: "DEV",
     baseUrl: "http://localhost:4000",
     token: "dev_tok_98a4f2",
-    dotColor: "#22C55E",
+    dotColor: "#15803D",
   },
   staging: {
     id: "staging",
@@ -97,7 +97,7 @@ export const ENVIRONMENTS: Record<EnvironmentKey, EnvironmentConfig> = {
     shortLabel: "STG",
     baseUrl: "https://staging.example.com",
     token: "stg_tok_41c9b0",
-    dotColor: "#F59E0B",
+    dotColor: "#B45309",
   },
   production: {
     id: "production",
@@ -105,7 +105,7 @@ export const ENVIRONMENTS: Record<EnvironmentKey, EnvironmentConfig> = {
     shortLabel: "PROD",
     baseUrl: "https://api.example.com",
     token: "live_tok_77e1d8",
-    dotColor: "#22D3EE",
+    dotColor: "#FF5A1F",
   },
 };
 
@@ -173,7 +173,7 @@ export const WORKSPACE_REQUESTS: WorkspaceRequest[] = [
     ],
     body: `{
   "email": "elena@acme.dev",
-  "password": "••••••••••••"
+  "password": "redacted-password"
 }`,
     responseStatus: 201,
     responseStatusText: "Created",
@@ -276,7 +276,7 @@ export const WORKSPACE_REQUESTS: WorkspaceRequest[] = [
     responseHeaders: [
       { key: "x-request-id", value: "req_01J9K9P1Z0" },
     ],
-    responseBody: `// 204 No Content — Session ses_8841 revoked cleanly.`,
+    responseBody: `// 204 No Content: Session ses_8841 revoked cleanly.`,
   },
 ];
 
@@ -315,24 +315,24 @@ export const BETA_CAPABILITIES: CapabilityItem[] = [
       "Compose GET, POST, PUT, PATCH, and DELETE requests with typed query parameters, headers, JSON bodies, and inline auth.",
     details: [
       "5 core HTTP verbs with semantic indicators",
-      "Dynamic query parameter & header editors",
+      "Dynamic query parameter and header editors",
       "JSON, form, and raw request payloads",
     ],
     availability: "beta",
-    accentHex: "#8B5CF6",
+    accentHex: "#FF5A1F",
   },
   {
     id: "collections",
     title: "Collections Management",
     summary:
-      "Keep every endpoint structured under Projects → Collections → Folders → Requests with quick duplicate, move, and rename actions.",
+      "Keep every endpoint structured under Projects, Collections, Folders, and Requests with quick duplicate, move, and rename actions.",
     details: [
       "Nested folder hierarchy per project",
       "Save, duplicate, rename, and move requests",
       "Instant jump between saved endpoints",
     ],
     availability: "beta",
-    accentHex: "#22D3EE",
+    accentHex: "#17181B",
   },
   {
     id: "environments",
@@ -341,11 +341,11 @@ export const BETA_CAPABILITIES: CapabilityItem[] = [
       "Write requests once with {{BASE_URL}} and {{TOKEN}}, then switch seamlessly across Development, Staging, and Production.",
     details: [
       "Live {{VARIABLE}} resolution preview",
-      "Isolated dev, staging & production scopes",
+      "Isolated dev, staging and production scopes",
       "Secret-aware token handling",
     ],
     availability: "beta",
-    accentHex: "#22C55E",
+    accentHex: "#15803D",
   },
   {
     id: "response-viewer",
@@ -353,12 +353,12 @@ export const BETA_CAPABILITIES: CapabilityItem[] = [
     summary:
       "Inspect HTTP status codes, execution latency, payload size, response headers, and formatted JSON in a crisp, readable inspector.",
     details: [
-      "Status code, ms timing & byte size telemetry",
+      "Status code, ms timing and byte size telemetry",
       "Formatted JSON with collapsible structure",
-      "One-click copy & header inspection",
+      "One-click copy and header inspection",
     ],
     availability: "beta",
-    accentHex: "#3B82F6",
+    accentHex: "#17181B",
   },
   {
     id: "authentication",
@@ -366,12 +366,12 @@ export const BETA_CAPABILITIES: CapabilityItem[] = [
     summary:
       "Configure No Auth, Bearer Token, or Basic Auth directly per request, backed by secure HTTP-only cookie workspace sessions.",
     details: [
-      "No Auth, Bearer Token & Basic Auth",
+      "No Auth, Bearer Token and Basic Auth",
       "Environment-linked token injection",
       "Persistent, protected workspace routes",
     ],
     availability: "beta",
-    accentHex: "#A855F7",
+    accentHex: "#FF5A1F",
   },
   {
     id: "history",
@@ -381,10 +381,10 @@ export const BETA_CAPABILITIES: CapabilityItem[] = [
     details: [
       "Automatic execution timeline",
       "One-click re-run from history",
-      "Clean history management & clearing",
+      "Clean history management and clearing",
     ],
     availability: "beta",
-    accentHex: "#F59E0B",
+    accentHex: "#626262",
   },
 ];
 
@@ -396,8 +396,8 @@ export const ROADMAP_CAPABILITIES: CapabilityItem[] = [
       "Write status, schema, and latency assertions organized into repeatable test cases and automated suites.",
     details: ["Declarative assertions", "Suite execution reports"],
     availability: "upcoming",
-    roadmapVersion: "V1.1 · Planned",
-    accentHex: "#EC4899",
+    roadmapVersion: "V1.1 Planned",
+    accentHex: "#17181B",
   },
   {
     id: "workflow-automation",
@@ -406,8 +406,8 @@ export const ROADMAP_CAPABILITIES: CapabilityItem[] = [
       "Extract response tokens, chain multi-step requests, and connect API flows in a node-based visual editor.",
     details: ["Response variable extraction", "Visual node-based chaining"],
     availability: "upcoming",
-    roadmapVersion: "V1.2–V1.3 · Planned",
-    accentHex: "#22D3EE",
+    roadmapVersion: "V1.2-V1.3 Planned",
+    accentHex: "#FF5A1F",
   },
   {
     id: "api-mocking",
@@ -416,8 +416,8 @@ export const ROADMAP_CAPABILITIES: CapabilityItem[] = [
       "Spin up configurable mock endpoints and environments so frontend and backend teams ship in parallel.",
     details: ["Configurable mock responses", "Dedicated mock environments"],
     availability: "upcoming",
-    roadmapVersion: "V1.4 · Planned",
-    accentHex: "#14B8A6",
+    roadmapVersion: "V1.4 Planned",
+    accentHex: "#17181B",
   },
   {
     id: "documentation",
@@ -426,18 +426,18 @@ export const ROADMAP_CAPABILITIES: CapabilityItem[] = [
       "Generate clean endpoint reference docs and live examples directly from your saved collections.",
     details: ["Synced endpoint reference", "Interactive payload examples"],
     availability: "upcoming",
-    roadmapVersion: "V1.5 · Planned",
-    accentHex: "#3B82F6",
+    roadmapVersion: "V1.5 Planned",
+    accentHex: "#626262",
   },
   {
     id: "monitoring",
     title: "Monitoring",
     summary:
       "Run scheduled background health checks with latency metrics, uptime tracking, and failure alerts.",
-    details: ["Scheduled worker checks", "Latency charts & alerts"],
+    details: ["Scheduled worker checks", "Latency charts and alerts"],
     availability: "upcoming",
-    roadmapVersion: "V2 · Planned",
-    accentHex: "#F97316",
+    roadmapVersion: "V2 Planned",
+    accentHex: "#FF5A1F",
   },
 ];
 
@@ -446,29 +446,29 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     id: "build",
     order: "01",
     title: "Build",
-    tagline: "Design & execute requests",
+    tagline: "Design and execute requests",
     description:
       "Construct HTTP requests with methods, query parameters, headers, auth, and JSON bodies. Bind {{BASE_URL}} variables and organize endpoints inside project collections.",
     availability: "beta",
-    accentHex: "#8B5CF6",
+    accentHex: "#FF5A1F",
     inputArtifact: "Endpoint Spec + Env Vars",
     outputArtifact: "Saved Collection Request",
     sampleCode: [
       "GET {{BASE_URL}}/v1/users?limit=20",
       "Authorization: Bearer {{TOKEN}}",
-      "Saved → Core API / Users / List Users",
+      "Saved in Core API / Users / List Users",
     ],
   },
   {
     id: "test",
     order: "02",
     title: "Test",
-    tagline: "Verify contracts & payloads",
+    tagline: "Verify contracts and payloads",
     description:
-      "Inspect status codes, latency, and JSON responses immediately in Beta—evolving into automated assertions, test cases, and suite reports in V1.1.",
+      "Inspect status codes, latency, and JSON responses immediately in Beta, evolving into automated assertions, test cases, and suite reports in V1.1.",
     availability: "upcoming",
     roadmapVersion: "V1.1 Suites",
-    accentHex: "#EC4899",
+    accentHex: "#17181B",
     inputArtifact: "Saved Collection Request",
     outputArtifact: "Verified Test Report",
     sampleCode: [
@@ -483,16 +483,16 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     title: "Automate",
     tagline: "Chain multi-step API flows",
     description:
-      "Pass tokens and IDs between requests visually—connecting POST /login into GET /profile and GET /users/{{userId}} without brittle glue scripts.",
+      "Pass tokens and IDs between requests visually by connecting POST /login into GET /profile and GET /users/{{userId}} without brittle glue scripts.",
     availability: "upcoming",
-    roadmapVersion: "V1.2–V1.3",
-    accentHex: "#22D3EE",
+    roadmapVersion: "V1.2-V1.3",
+    accentHex: "#FF5A1F",
     inputArtifact: "Verified Requests",
     outputArtifact: "Chained API Workflow",
     sampleCode: [
-      "POST /login  ──▶  extract token",
-      "GET /profile ──▶  extract userId",
-      "GET /users/{{userId}} ──▶  200 OK",
+      "POST /login -> extract token",
+      "GET /profile -> extract userId",
+      "GET /users/{{userId}} -> 200 OK",
     ],
   },
   {
@@ -504,13 +504,13 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
       "Serve predictable mock endpoints with configurable status codes and response bodies before backend services are deployed.",
     availability: "upcoming",
     roadmapVersion: "V1.4",
-    accentHex: "#14B8A6",
-    inputArtifact: "Request & Response Schema",
+    accentHex: "#17181B",
+    inputArtifact: "Request and Response Schema",
     outputArtifact: "Live Mock Endpoint",
     sampleCode: [
       "MOCK https://mock.apihub.dev/v1/users",
       "Status: 200 OK (Simulated 45ms)",
-      "Latency & edge cases configurable",
+      "Latency and edge cases configurable",
     ],
   },
   {
@@ -519,10 +519,10 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     title: "Document",
     tagline: "Keep references always in sync",
     description:
-      "Generate clean endpoint documentation directly from your collections, headers, and real response examples—zero stale wikis.",
+      "Generate clean endpoint documentation directly from your collections, headers, and real response examples with zero stale wikis.",
     availability: "upcoming",
     roadmapVersion: "V1.5",
-    accentHex: "#3B82F6",
+    accentHex: "#626262",
     inputArtifact: "Collections + Examples",
     outputArtifact: "Synced API Reference",
     sampleCode: [
@@ -535,14 +535,14 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     id: "monitor",
     order: "06",
     title: "Monitor",
-    tagline: "Track uptime & latency continuously",
+    tagline: "Track uptime and latency continuously",
     description:
       "Schedule recurring checks via background workers to monitor availability, p95 response times, and trigger alerts on regressions.",
     availability: "upcoming",
     roadmapVersion: "V2",
-    accentHex: "#F97316",
+    accentHex: "#FF5A1F",
     inputArtifact: "Production Endpoints",
-    outputArtifact: "Uptime Metrics & Alerts",
+    outputArtifact: "Uptime Metrics and Alerts",
     sampleCode: [
       "Schedule: every 5m (Worker Queue)",
       "Uptime: 99.98% | Avg: 112ms",
@@ -573,7 +573,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     step: 3,
     number: "03",
-    title: "Configure params, headers & auth",
+    title: "Configure params, headers and auth",
     description:
       "Attach query parameters, custom headers, request body payloads, and Bearer, Basic, or No Auth credentials.",
     detailLabel: "Request Configuration",
@@ -604,14 +604,14 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
     description:
       "Persist configured requests into collections and nested folders. Rename, duplicate, or move endpoints as your API grows.",
     detailLabel: "Collection Tree",
-    snippet: `Payments Core API\n└── Users\n    ├── List workspace users  [GET]\n    └── Replace user profile  [PUT]`,
+    snippet: `Payments Core API\n  Users/\n    [GET] List workspace users\n    [PUT] Replace user profile`,
   },
   {
     step: 7,
     number: "07",
-    title: "Reuse environments & variables",
+    title: "Reuse environments and variables",
     description:
-      "Switch from Development to Staging or Production in one click—every {{BASE_URL}} and {{TOKEN}} updates across your workspace.",
+      "Switch from Development to Staging or Production in one click. Every {{BASE_URL}} and {{TOKEN}} updates across your workspace.",
     detailLabel: "Environment Switch",
     snippet: `DEV  -> http://localhost:4000\nSTG  -> https://staging.example.com\nPROD -> https://api.example.com`,
   },

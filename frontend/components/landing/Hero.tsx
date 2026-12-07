@@ -21,16 +21,12 @@ export function Hero({
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-canvas pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
+      className="relative overflow-hidden bg-bone pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
     >
-      {/* Architectural ambient backdrop */}
+      {/* Subtle precision architectural grid */}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-grid-pattern opacity-70 pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[460px] bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.18),rgba(34,211,238,0.06)_45%,transparent_75%)] pointer-events-none"
       />
 
       <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -41,29 +37,27 @@ export function Hero({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-panel border border-line text-[12px] font-mono text-ink-secondary mb-6"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[8px] bg-surface border border-border-light text-[12px] font-mono text-graphite mb-6"
             >
-              <Sparkles className="w-3.5 h-3.5 text-brand-cyan" aria-hidden="true" />
-              <span>APIHub Public Beta · Unified API Workspace</span>
+              <Sparkles className="w-3.5 h-3.5 text-ignition" aria-hidden="true" />
+              <span>APIHub Public Beta | Unified API Workspace</span>
             </motion.div>
 
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.52, delay: 0.06, ease: EASE_OUT_EXPO }}
-              className="font-display text-[40px] sm:text-[52px] lg:text-[60px] leading-[1.04] font-bold tracking-[-0.03em] text-ink-primary"
+              className="font-display text-[40px] sm:text-[52px] lg:text-[60px] leading-[1.04] font-bold tracking-[-0.03em] text-graphite"
             >
               Your APIs.{" "}
-              <span className="bg-gradient-to-r from-[#C4B5FD] via-brand-purple to-brand-cyan bg-clip-text text-transparent">
-                One Hub.
-              </span>
+              <span className="text-ignition">One Hub.</span>
             </motion.h1>
 
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.52, delay: 0.13, ease: EASE_OUT_EXPO }}
-              className="mt-5 text-[18px] sm:text-[20px] font-medium leading-[1.45] text-ink-secondary max-w-[36rem]"
+              className="mt-5 text-[18px] sm:text-[20px] font-medium leading-[1.45] text-graphite max-w-[36rem]"
             >
               Build APIs. Test them. Automate workflows. Manage the entire API
               lifecycle in one unified workspace.
@@ -73,7 +67,7 @@ export function Hero({
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.52, delay: 0.18, ease: EASE_OUT_EXPO }}
-              className="mt-3.5 text-[15px] sm:text-[16px] leading-[1.65] text-ink-muted max-w-[35rem]"
+              className="mt-3.5 text-[15px] sm:text-[16px] leading-[1.65] text-graphite-muted max-w-[35rem]"
             >
               Stop jumping between disconnected REST clients, environment
               scripts, and ad-hoc tools. Organize projects, execute requests,
@@ -98,7 +92,7 @@ export function Hero({
               </TactileButton>
 
               <TactileButton variant="secondary" size="lg" href="#workspace">
-                <Play className="w-4 h-4 text-brand-cyan" aria-hidden="true" />
+                <Play className="w-4 h-4 text-ignition" aria-hidden="true" />
                 <span>Explore live workspace</span>
               </TactileButton>
             </motion.div>
@@ -108,14 +102,14 @@ export function Hero({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.34, ease: EASE_OUT_EXPO }}
-              className="mt-9 pt-6 border-t border-line/80 flex flex-wrap items-center gap-x-5 gap-y-2.5"
+              className="mt-9 pt-6 border-t border-border-light flex flex-wrap items-center gap-x-5 gap-y-2.5"
             >
               {HERO_SPECS.map((spec) => (
                 <div
                   key={spec}
-                  className="inline-flex items-center gap-2 text-[12px] font-mono text-ink-muted"
+                  className="inline-flex items-center gap-2 text-[12px] font-mono text-graphite-muted"
                 >
-                  <Layers className="w-3.5 h-3.5 text-brand-purple shrink-0" aria-hidden="true" />
+                  <Layers className="w-3.5 h-3.5 text-ignition shrink-0" aria-hidden="true" />
                   <span>{spec}</span>
                 </div>
               ))}
