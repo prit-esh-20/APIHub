@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Surfaces (Dark Obsidian Developer Palette) */
+  --color-canvas: #0b0f19;
+  --color-canvas-deep: #070a12;
+  --color-sidebar: #111827;
+  --color-panel: #151c2c;
+  --color-elevated: #1b2436;
+  --color-line: #263247;
+
+  /* Text Hierarchy */
+  --color-ink-primary: #f8fafc;
+  --color-ink-secondary: #cbd5e1;
+  --color-ink-muted: #94a3b8;
+  --color-ink-subtle: #64748b;
+
+  /* Brand Accents */
+  --color-brand-purple: #8b5cf6;
+  --color-brand-purple-hover: #7c3aed;
+  --color-brand-cyan: #22d3ee;
+
+  /* HTTP Method Semantics */
+  --color-method-get: #22c55e;
+  --color-method-post: #f59e0b;
+  --color-method-put: #3b82f6;
+  --color-method-patch: #a855f7;
+  --color-method-delete: #ef4444;
+
+  /* Lifecycle / Feature Accents */
+  --color-stage-testing: #ec4899;
+  --color-stage-mocking: #14b8a6;
+  --color-stage-monitoring: #f97316;
+  --color-stage-docs: #3b82f6;
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Radii */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: rgba(148, 163, 184, 0.14);
+  }
+
+  html {
+    background-color: #0b0f19;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #0b0f19;
+    color: #f8fafc;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Precision architectural grid and subtle ambient surfaces */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.panel-bevel {
+  box-shadow:
+    inset 0 1px 0 0 rgba(248, 250, 252, 0.06),
+    0 20px 50px -15px rgba(2, 6, 23, 0.7);
+}
+
+.card-bevel {
+  box-shadow:
+    inset 0 1px 0 0 rgba(248, 250, 252, 0.05),
+    0 10px 30px -12px rgba(2, 6, 23, 0.55);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+/* Custom thin dark scrollbar for code / workspace preview */
+.workspace-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.workspace-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.workspace-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+.workspace-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.35);
+}
