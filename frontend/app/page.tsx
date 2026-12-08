@@ -9,12 +9,14 @@ import {
 import { Features } from "../components/landing/Features";
 import { FinalCTA } from "../components/landing/FinalCTA";
 import { Footer } from "../components/landing/Footer";
-import { Hero } from "../components/landing/Hero";
 import { HowItWorks } from "../components/landing/HowItWorks";
 import { InfoModal } from "../components/landing/InfoModal";
 import { Lifecycle } from "../components/landing/Lifecycle";
 import { Navbar } from "../components/landing/Navbar";
 import { ProductPreview } from "../components/landing/ProductPreview";
+import { PendulumHero } from "../components/landing/PendulumHero";
+import { SITE } from "@/data/site";
+import { FONTS } from "@/data/fonts";
 
 export default function LandingPage() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -25,6 +27,28 @@ export default function LandingPage() {
     setAuthMode(mode);
     setAuthModalOpen(true);
   };
+
+  const hero = {
+    questions: SITE.questions,
+    answer: SITE.answer,
+    answerLink: SITE.answerLink,
+    colors: SITE.colors,
+    wipe: SITE.wipe,
+    speed: SITE.speed,
+    tileScale: SITE.tileScale,
+    letters: SITE.letters,
+    logo: SITE.logo,
+    uppercase: SITE.uppercase,
+  };
+
+  const c = hero.colors;
+  const vars = {
+    "--pd-bg": c.bg,
+    "--pd-ink": c.ink,
+    "--pd-paper": c.paper,
+    "--pd-tile": c.tile,
+    "--pd-font": FONTS[SITE.font].css
+  } as React.CSSProperties;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -39,7 +63,12 @@ export default function LandingPage() {
         <Navbar onOpenAuth={handleOpenAuth} />
 
         <main id="main-content" className="flex-1">
-          <Hero onOpenAuth={handleOpenAuth} />
+          <section id="top" style={vars} className="pendulum-section relative pt-24">
+            <PendulumHero {...hero} font={FONTS[SITE.font].css} tracking={FONTS[SITE.font].track}>
+              <span className="tagline">{SITE.tagline}</span>
+              <a className="site-link" href={SITE.link.href}>{SITE.link.label}</a>
+            </PendulumHero>
+          </section>
           <ProductPreview />
           <Features />
           <Lifecycle />
